@@ -10,4 +10,9 @@ La Big Band reunirà alumnes de diferents edats, nivells i instruments (vents i 
 
 És una oportunitat per aprendre a improvisar, treballar el fraseig i el ritme del jazz i, sobretot, gaudir de la música en grup.
 
+## Preu
+
+- Alumnat del centre: gratuït
+- Persones de fora del centre: 17 € al mes
+
 [Més informació](/activitats/big-band/){.btn}
