@@ -135,7 +135,7 @@ def news_card(n, big=False):
     img = n.get("imatge", "")
     quan = f'<span class="chip chip-date" data-date="{n["data"]}">{esc(data_llarga(n["data"]))}</span>' if n.get("data") else ""
     return f"""<article class="card news-card{' news-card--big' if big else ''}" data-cat="{esc(n.get('categoria','').lower())}">
-  <a class="card-media" href="/actualitat/{n['slug']}/" tabindex="-1" aria-hidden="true">{f'<img src="{img}" alt="" loading="lazy">' if img else ''}</a>
+  <a class="card-media" href="/actualitat/{n['slug']}/" tabindex="-1" aria-hidden="true"{f' style="--fons:url({esc(img)})"' if img else ''}>{f'<img src="{img}" alt="" loading="lazy">' if img else ''}</a>
   <div class="card-body">
     <div class="card-meta"><span class="chip">{esc(n.get('categoria',''))}</span>{quan}</div>
     <h3><a href="/actualitat/{n['slug']}/">{esc(n['titol'])}</a></h3>

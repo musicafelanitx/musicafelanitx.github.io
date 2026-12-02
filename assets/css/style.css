@@ -571,3 +571,8 @@ dialog.lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 14px; }
 /* text justificat */
 .prose p, .bb-cols p:not(.callout) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .section--near.bb-cols { margin-top: clamp(32px, 4vw, 48px); }
+
+/* targetes de notícies: el cartell sencer, i el buit omplert amb la mateixa imatge difuminada */
+.news-card .card-media { position: relative; isolation: isolate; }
+.news-card .card-media::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--fons, none) center / cover no-repeat; filter: blur(22px) saturate(1.15); opacity: .9; }
+.news-card .card-media img { position: relative; }
