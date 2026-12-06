@@ -124,6 +124,9 @@ def load_news():
         meta["slug"] = f.stem.split("-", 1)[1] if re.match(r"^\d+-", f.stem) else f.stem
         meta["ordre"] = int(f.stem.split("-", 1)[0]) if re.match(r"^\d+-", f.stem) else 0
         meta["html"] = markdown(body)
+        # primer botó cap a fora (inscripcions, formulari, document…): es mostra directament a la targeta
+        m = re.search(r"\[([^\]]+)\]\((https?://[^)\s]+)\)\{\.btn\}", body)
+        meta["accio"] = (m.group(1), m.group(2)) if m else None
         meta["text"] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", meta["html"])).strip()
         if meta.get("arxivada", "no") == "si":
             continue
@@ -156,7 +159,10 @@ def news_card(n, big=False):
     <div class="card-meta"><span class="chip">{esc(n.get('categoria',''))}</span>{quan}</div>
     <h3><a href="/actualitat/{n['slug']}/">{esc(n['titol'])}</a></h3>
     <p>{esc(n.get('resum',''))}</p>
-    <a class="more" href="/actualitat/{n['slug']}/">Llegir més <span aria-hidden="true">→</span></a>
+    <div class="card-actions">
+      {f'<a class="btn btn-sm" href="{esc(n["accio"][1])}" target="_blank" rel="noopener">{esc(n["accio"][0])} <span aria-hidden="true">↗</span></a>' if n.get("accio") else ''}
+      <a class="more" href="/actualitat/{n['slug']}/">Llegir més <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>"""
 
