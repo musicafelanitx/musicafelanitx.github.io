@@ -17,7 +17,8 @@ import json
 import re
 import shutil
 import sys
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -131,10 +132,25 @@ def load_news():
     return news
 
 
+def avui():
+    """Data d'avui a Mallorca."""
+    return datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+
+
+def caduca(n):
+    """Darrer dia que una notícia té sentit a la portada: 'fins' o, si no n'hi ha, 'data'. Sense cap de les dues, no caduca."""
+    return n.get("fins") or n.get("data") or ""
+
+
+def vigent(n):
+    c = caduca(n)
+    return not c or c >= avui()
+
+
 def news_card(n, big=False):
     img = n.get("imatge", "")
     quan = f'<span class="chip chip-date" data-date="{n["data"]}">{esc(data_llarga(n["data"]))}</span>' if n.get("data") else ""
-    return f"""<article class="card news-card{' news-card--big' if big else ''}" data-cat="{esc(n.get('categoria','').lower())}">
+    return f"""<article class="card news-card{' news-card--big' if big else ''}" data-cat="{esc(n.get('categoria','').lower())}"{f' data-caduca="{caduca(n)}"' if caduca(n) else ''}>
   <a class="card-media" href="/actualitat/{n['slug']}/" tabindex="-1" aria-hidden="true"{f' style="--fons:url({esc(img)})"' if img else ''}>{f'<img src="{img}" alt="" loading="lazy">' if img else ''}</a>
   <div class="card-body">
     <div class="card-meta"><span class="chip">{esc(n.get('categoria',''))}</span>{quan}</div>
@@ -218,8 +234,9 @@ def render_nav(menu, current):
         active = current == it["url"] or current.startswith(it["url"]) and it["url"] != "/"
         cls = ' class="is-active"' if active else ""
         if it.get("fills"):
-            sub = "".join(f'<li><a href="{c["url"]}"{" aria-current=page" if current == c["url"] else ""}>'
-                          f'<strong>{esc(c["titol"])}</strong><span>{esc(c.get("desc",""))}</span></a></li>' for c in it["fills"])
+            ext = lambda u: u.startswith("http")
+            sub = "".join(f'<li><a href="{c["url"]}"{" aria-current=page" if current == c["url"] else ""}{" target=_blank rel=noopener" if ext(c["url"]) else ""}>'
+                          f'<strong>{esc(c["titol"])}{" ↗" if ext(c["url"]) else ""}</strong><span>{esc(c.get("desc",""))}</span></a></li>' for c in it["fills"])
             items.append(f'<li class="has-sub"{cls}><a href="{it["url"]}">{esc(it["titol"])}</a>'
                          f'<button class="sub-toggle" aria-expanded="false" aria-label="Obre {esc(it["titol"])}">'
                          f'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>'
@@ -265,7 +282,10 @@ def build():
     search = []
 
     blocks = {
-        "noticies": lambda arg: "".join(news_card(n, big=(i == 0 and arg == "destacades")) for i, n in enumerate(news[: int(arg) if arg.isdigit() else (4 if arg == "destacades" else None)])),
+        # {{noticies 3}} (portada): només les vigents; les que tenen data passada se'n van soles el dia següent.
+        # {{noticies}} (Actualitat): totes.
+        "noticies": lambda arg: "".join(news_card(n, big=(i == 0 and arg == "destacades")) for i, n in enumerate(
+            ([n for n in news if vigent(n)] if arg.isdigit() else news)[: int(arg) if arg.isdigit() else (4 if arg == "destacades" else None)])),
         "filtres-noticies": lambda arg: '<div class="chips" data-filter-chips="#noticies"><button class="chip is-on" data-value="">Totes</button>'
             + "".join(f'<button class="chip" data-value="{c.lower()}">{esc(c)}</button>' for c in dict.fromkeys(n.get("categoria", "") for n in news) if c)
             + "</div>",

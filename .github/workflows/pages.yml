@@ -1,10 +1,13 @@
-# Genera la web i la publica a GitHub Pages cada vegada que es puja un canvi a main.
+# Genera la web i la publica a GitHub Pages cada vegada que es puja un canvi a main,
+# i també cada nit, perquè les notícies amb data passada surtin soles de la portada.
 name: Publica la web
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "5 23 * * *"   # cada nit, a les 00:05 (hivern) o 01:05 (estiu) de Mallorca
 
 permissions:
   contents: read

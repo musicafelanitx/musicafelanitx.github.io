@@ -15,4 +15,4 @@ La Big Band reunirà alumnes de diferents edats, nivells i instruments (vents i 
 - Alumnat del centre: gratuït
 - Persones de fora del centre: 17 € al mes
 
-[Més informació](/activitats/big-band/){.btn}
+[Inscripcions](https://docs.google.com/forms/d/1qvVsZLPVn7YRuqRtUTNdEsRPZxwCm8n7-B8iD2EEASg/viewform){.btn} [Més informació](/activitats/big-band/)
