@@ -3,7 +3,7 @@ titol: Tribunals del 1r trimestre
 categoria: Conservatori
 data: 2026-12-11
 fins: 2026-12-16
-imatge: /img/actualitat-4.jpg
+imatge: /img/documents-2.jpg
 resum: El primer trimestre del curs 2026-2027 arriba al seu final. Del 11 al 16 de desembre tindran lloc els tribunals al Conservatori de Felanitx.
 ---
 El primer trimestre del curs 2026-2027 arriba al seu final.
