@@ -241,7 +241,7 @@ button.chip.is-on { background: var(--btn); color: var(--btn-ink); }
 .more span { display: inline-block; transition: translate .2s; }
 .card:hover .more span { translate: 3px 0; }
 /* les notícies solen dur cartells amb text: es mostren sencers */
-.news-card .card-media img { object-fit: contain; }
+.news-card .card-media img { object-fit: cover; }
 .news-card:hover .card-media img { transform: scale(1.02); }
 .news-card--big { grid-column: 1 / -1; }
 .news-card--big .card-media { aspect-ratio: 16 / 9; }
@@ -574,7 +574,7 @@ dialog.lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 14px; }
 
 /* targetes de notícies: el cartell sencer, i el buit omplert amb la mateixa imatge difuminada */
 .news-card .card-media { position: relative; isolation: isolate; }
-.news-card .card-media::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--fons, none) center / cover no-repeat; filter: blur(22px) saturate(1.15); opacity: .9; }
+.news-card .card-media::before { content: none; }
 .news-card .card-media img { position: relative; }
 
 /* targetes de notícies: botó directe (inscripcions, formulari…) al costat de «Llegir més» */
