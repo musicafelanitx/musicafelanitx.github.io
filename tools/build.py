@@ -106,6 +106,20 @@ def markdown(md):
     return "\n".join(out)
 
 
+def data_rang(a, b):
+    ya, ma, da = (int(x) for x in a.split("-")); yb, mb, db = (int(x) for x in b.split("-"))
+    if (ya, ma) == (yb, mb) and da != db:
+        return f"{da}–{data_llarga(b)}"
+    return data_llarga(a) if a == b else f"{data_llarga(a)} – {data_llarga(b)}"
+
+
+def data_chip(n):
+    if not n.get("data"): return ""
+    fi = n.get("fins") or ""
+    end = f' data-end="{fi}"' if fi else ""
+    return f'<span class="chip chip-date" data-date="{n["data"]}"{end}>{esc(data_rang(n["data"], fi) if fi else data_llarga(n["data"]))}</span>'
+
+
 def data_llarga(iso):
     y, m, d = (int(x) for x in iso.split("-"))
     return f"{d} {'d’' if MESOS[m-1][0] in 'aeiou' else 'de '}{MESOS[m-1]} de {y}"
@@ -152,7 +166,7 @@ def vigent(n):
 
 def news_card(n, big=False):
     img = n.get("imatge", "")
-    quan = f'<span class="chip chip-date" data-date="{n["data"]}">{esc(data_llarga(n["data"]))}</span>' if n.get("data") else ""
+    quan = data_chip(n)
     return f"""<article class="card news-card{' news-card--big' if big else ''}" data-cat="{esc(n.get('categoria','').lower())}"{f' data-caduca="{caduca(n)}"' if caduca(n) else ''}>
   <a class="card-media" href="/actualitat/{n['slug']}/" tabindex="-1" aria-hidden="true"{f' style="--fons:url({esc(img)})"' if img else ''}>{f'<img src="{img}" alt="" loading="lazy"' + (f' style="object-position:50% {esc(n["posicio"])}"' if n.get("posicio") else '') + '>' if img else ''}</a>
   <div class="card-body">
@@ -170,7 +184,7 @@ def news_card(n, big=False):
 def news_page(n, all_news):
     img = n.get("imatge", "")
     others = [x for x in all_news if x["slug"] != n["slug"]][:3]
-    quan = f'<span class="chip chip-date" data-date="{n["data"]}">{esc(data_llarga(n["data"]))}</span>' if n.get("data") else ""
+    quan = data_chip(n)
     return f"""<article class="article">
   <a class="back" href="/actualitat/">← Totes les notícies</a>
   <div class="card-meta"><span class="chip">{esc(n.get('categoria',''))}</span>{quan}</div>
