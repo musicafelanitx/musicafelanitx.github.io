@@ -139,7 +139,7 @@
   });
 
   /* portada: si una notícia amb data ja ha passat i la web encara no s'ha regenerat, s'amaga igualment */
-  $$("#noticies-portada [data-caduca], .hero-cita[data-caduca]").forEach((el) => { if (parse(el.dataset.caduca) < today) el.remove(); });
+  $$("#noticies-portada [data-caduca]").forEach((el) => { if (parse(el.dataset.caduca) < today) el.remove(); });
 
   /* dates: passat / pròxim */
   $$("[data-date]").forEach((el) => {
