@@ -120,6 +120,16 @@ def data_chip(n):
     return f'<span class="chip chip-date" data-date="{n["data"]}"{end}>{esc(data_rang(n["data"], fi) if fi else data_llarga(n["data"]))}</span>'
 
 
+def render_cita(news):
+    c = sorted((n for n in news if n.get("cita") and n.get("data") and vigent(n)), key=lambda n: n["data"])
+    if not c: return ""
+    n = c[0]
+    return (f'<a class="hero-cita" href="/actualitat/{n["slug"]}/" data-caduca="{caduca(n)}">'
+            f'<span class="hero-cita-tag">Pròxima cita</span>'
+            f'<span class="hero-cita-txt"><b>{esc(n.get("titol_curt") or n["titol"])}</b> · {esc(n["cita"])}</span>'
+            f'<span aria-hidden="true">→</span></a>')
+
+
 def data_llarga(iso):
     y, m, d = (int(x) for x in iso.split("-"))
     return f"{d} {'d’' if MESOS[m-1][0] in 'aeiou' else 'de '}{MESOS[m-1]} de {y}"
@@ -312,6 +322,8 @@ def build():
         "professorat": lambda arg: render_professorat(),
         "curs": lambda arg: render_curs(),
         "any": lambda arg: "2026",
+        # {{cita}}: la notícia vigent més propera que té camp «cita» (lloc i hora curts).
+        "cita": lambda arg: render_cita(news),
     }
 
     def render_page(route, meta, content):
