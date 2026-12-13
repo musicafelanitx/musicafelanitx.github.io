@@ -120,5 +120,26 @@
   </form>
   <ul class="search-results" data-search-results></ul>
 </dialog>
+<div class="wa" data-wa>
+  <div class="wa-panel" id="wa-panel" hidden>
+    <div class="wa-head">
+      <span class="wa-ava" aria-hidden="true"><img src="/img/logo-clar.png" alt=""></span>
+      <div><strong>Conservatori de Felanitx</strong><small>Escriu-nos per WhatsApp</small></div>
+      <button type="button" class="wa-close" data-wa-close aria-label="Tanca el xat">×</button>
+    </div>
+    <div class="wa-body">
+      <p class="wa-msg">Hola! 👋 Tens algun dubte sobre matrícula, horaris o activitats? Escriu-nos i et respondrem per WhatsApp.</p>
+    </div>
+    <form class="wa-form" data-wa-form>
+      <label class="sr-only" for="wa-text">El teu missatge</label>
+      <textarea id="wa-text" rows="2" placeholder="Escriu el teu dubte…" required></textarea>
+      <button type="submit" class="wa-send" aria-label="Envia per WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l2.6 7.3L15 12l-9.4 1.2z"/></svg></button>
+    </form>
+  </div>
+  <a class="wa-btn" href="https://wa.me/34609151107" target="_blank" rel="noopener" data-wa-toggle aria-controls="wa-panel" aria-expanded="false" aria-label="Tens dubtes? Escriu-nos per WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2a10.5 10.5 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4Z"/></svg>
+    <span class="wa-label">Dubtes?</span>
+  </a>
+</div>
 </body>
 </html>

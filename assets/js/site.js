@@ -214,3 +214,20 @@
     $$(".reveal").forEach((el) => io.observe(el));
   } else $$(".reveal").forEach((el) => el.classList.add("is-in"));
 })();
+
+/* WhatsApp: bombolla de xat */
+(() => {
+  const root = document.querySelector("[data-wa]"); if (!root) return;
+  const btn = root.querySelector("[data-wa-toggle]"), panel = root.querySelector(".wa-panel"),
+        form = root.querySelector("[data-wa-form]"), ta = form.querySelector("textarea");
+  const set = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", open); root.classList.toggle("is-open", open); if (open) setTimeout(() => ta.focus(), 50); };
+  btn.addEventListener("click", (e) => { e.preventDefault(); set(panel.hidden); });
+  root.querySelector("[data-wa-close]").addEventListener("click", () => set(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) set(false); });
+  ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault(); const t = ta.value.trim(); if (!t) return;
+    window.open("https://wa.me/34609151107?text=" + encodeURIComponent(t), "_blank", "noopener");
+    ta.value = ""; set(false);
+  });
+})();
